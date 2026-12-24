@@ -1,0 +1,179 @@
+{
+  "manifest_version": 3,
+  "name": "MediaVault · 全站素材下载助手",
+  "version": "2.4.0",
+  "description": "全站自动显示媒体下载按钮，支持图片、GIF、SVG、视频及跨标签页批量下载。",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "downloads",
+    "webRequest",
+    "offscreen"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "action": {
+    "default_title": "MediaVault · 素材工作台",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.pinterest.com/*",
+        "https://*.pinterest.ca/*",
+        "https://*.pinterest.co.uk/*",
+        "https://*.pinterest.com.au/*",
+        "https://*.pinterest.co.nz/*",
+        "https://*.pinterest.com.mx/*",
+        "https://*.pinterest.com.br/*",
+        "https://*.pinterest.com.ar/*",
+        "https://*.pinterest.com.pt/*",
+        "https://*.pinterest.com.tr/*",
+        "https://*.pinterest.co.kr/*",
+        "https://*.pinterest.de/*",
+        "https://*.pinterest.fr/*",
+        "https://*.pinterest.it/*",
+        "https://*.pinterest.es/*",
+        "https://*.pinterest.pt/*",
+        "https://*.pinterest.nl/*",
+        "https://*.pinterest.se/*",
+        "https://*.pinterest.dk/*",
+        "https://*.pinterest.no/*",
+        "https://*.pinterest.fi/*",
+        "https://*.pinterest.ch/*",
+        "https://*.pinterest.at/*",
+        "https://*.pinterest.be/*",
+        "https://*.pinterest.ie/*",
+        "https://*.pinterest.jp/*",
+        "https://*.pinterest.kr/*",
+        "https://*.pinterest.ph/*",
+        "https://*.pinterest.cl/*",
+        "https://*.pinterest.co/*",
+        "https://*.pinterest.in/*",
+        "https://*.pinterest.ru/*",
+        "https://*.pinterest.nz/*",
+        "https://*.pinterest.au/*",
+        "https://*.pinterest.za/*",
+        "https://*.pinterest.co.za/*"
+      ],
+      "js": [
+        "monitor.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://*.pinterest.com/*",
+        "https://*.pinterest.ca/*",
+        "https://*.pinterest.co.uk/*",
+        "https://*.pinterest.com.au/*",
+        "https://*.pinterest.co.nz/*",
+        "https://*.pinterest.com.mx/*",
+        "https://*.pinterest.com.br/*",
+        "https://*.pinterest.com.ar/*",
+        "https://*.pinterest.com.pt/*",
+        "https://*.pinterest.com.tr/*",
+        "https://*.pinterest.co.kr/*",
+        "https://*.pinterest.de/*",
+        "https://*.pinterest.fr/*",
+        "https://*.pinterest.it/*",
+        "https://*.pinterest.es/*",
+        "https://*.pinterest.pt/*",
+        "https://*.pinterest.nl/*",
+        "https://*.pinterest.se/*",
+        "https://*.pinterest.dk/*",
+        "https://*.pinterest.no/*",
+        "https://*.pinterest.fi/*",
+        "https://*.pinterest.ch/*",
+        "https://*.pinterest.at/*",
+        "https://*.pinterest.be/*",
+        "https://*.pinterest.ie/*",
+        "https://*.pinterest.jp/*",
+        "https://*.pinterest.kr/*",
+        "https://*.pinterest.ph/*",
+        "https://*.pinterest.cl/*",
+        "https://*.pinterest.co/*",
+        "https://*.pinterest.in/*",
+        "https://*.pinterest.ru/*",
+        "https://*.pinterest.nz/*",
+        "https://*.pinterest.au/*",
+        "https://*.pinterest.za/*",
+        "https://*.pinterest.co.za/*"
+      ],
+      "js": [
+        "detail.js",
+        "overlay.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "exclude_matches": [
+        "https://*.pinterest.com/*",
+        "https://*.pinterest.ca/*",
+        "https://*.pinterest.co.uk/*",
+        "https://*.pinterest.com.au/*",
+        "https://*.pinterest.co.nz/*",
+        "https://*.pinterest.com.mx/*",
+        "https://*.pinterest.com.br/*",
+        "https://*.pinterest.com.ar/*",
+        "https://*.pinterest.com.pt/*",
+        "https://*.pinterest.com.tr/*",
+        "https://*.pinterest.co.kr/*",
+        "https://*.pinterest.de/*",
+        "https://*.pinterest.fr/*",
+        "https://*.pinterest.it/*",
+        "https://*.pinterest.es/*",
+        "https://*.pinterest.pt/*",
+        "https://*.pinterest.nl/*",
+        "https://*.pinterest.se/*",
+        "https://*.pinterest.dk/*",
+        "https://*.pinterest.no/*",
+        "https://*.pinterest.fi/*",
+        "https://*.pinterest.ch/*",
+        "https://*.pinterest.at/*",
+        "https://*.pinterest.be/*",
+        "https://*.pinterest.ie/*",
+        "https://*.pinterest.jp/*",
+        "https://*.pinterest.kr/*",
+        "https://*.pinterest.ph/*",
+        "https://*.pinterest.cl/*",
+        "https://*.pinterest.co/*",
+        "https://*.pinterest.in/*",
+        "https://*.pinterest.ru/*",
+        "https://*.pinterest.nz/*",
+        "https://*.pinterest.au/*",
+        "https://*.pinterest.za/*",
+        "https://*.pinterest.co.za/*"
+      ],
+      "js": [
+        "universal-page.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ]
+}
