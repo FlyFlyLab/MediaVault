@@ -4,7 +4,7 @@
 
 为设计师、内容创作者准备的浏览器扩展，帮助收集已打开网页中的可访问图片、GIF、SVG 和视频素材。
 
-**全部功能免费 · Manifest V3 · 推荐 Chrome / Edge 116+**
+**全部功能免费 · Manifest V3 · 支持 Chrome / Edge 116+、QQ 浏览器**
 
 ### [⬇ 下载安装包](./MediaVault-Universal.zip?raw=true) · [访问官网](https://mediavault-fly.pages.dev)
 
@@ -41,7 +41,7 @@
 
 ### 2. 打开扩展管理
 
-在 Chrome 地址栏输入 `chrome://extensions/`；Edge 使用 `edge://extensions/`。
+在 Chrome 地址栏输入 `chrome://extensions/`；Edge 使用 `edge://extensions/`；QQ 浏览器请从浏览器菜单进入扩展管理（具体入口以当前版本界面为准）。
 
 ### 3. 开启开发者模式，加载插件
 
@@ -69,7 +69,7 @@
 
 Chrome 两张安装图来源：[Chrome for Developers · Hello World extension](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；进行了局部裁切或格式转换。其余为实际插件画面。
 
-本扩展尚未发布至 Chrome Web Store 或 Edge Add-ons。其他 Chromium 浏览器兼容性未逐一验证，QQ 浏览器可能无法载入。
+本扩展尚未发布至 Chrome Web Store 或 Edge Add-ons。支持 Chrome、Edge 和 QQ 浏览器；QQ 浏览器兼容性已由用户实际使用确认，其他 Chromium 浏览器尚未逐一验证。
 
 ## 快捷控制
 
