@@ -6,21 +6,21 @@
 
 **全部功能免费 · Manifest V3 · 推荐 Chrome / Edge 116+**
 
-### [⬇ 下载安装包](./MediaVault-Universal.zip?raw=true)
+### [⬇ 下载安装包](./MediaVault-Universal.zip?raw=true) · [访问官网](https://mediavault-fly.pages.dev)
 
 ## 功能一览
 
-> 下方图片为原创功能示意图，非浏览器实际截图。
+> 下方为 Pinterest 真实网页截图及 MediaVault 实际操作录屏画面（裁切以便阅读）。
 
 ### 网页悬浮下载
 
-![网页素材上的图片、GIF、视频悬浮下载按钮示意](docs/images/inline-download.png)
+![Pinterest 页面上的实际图片、GIF、视频下载按钮](docs/images/pinterest-real.webp)
 
 在已授权的普通网页中，可识别的素材上显示下载按钮，无需每次进入工作台。
 
 ### 多网页扫描与素材预览
 
-![当前网页与全部标签页的素材扫描工作台示意](docs/images/workbench.png)
+![MediaVault 实际素材扫描工作台](docs/images/workbench-real.webp)
 
 - 扫描当前标签页或全部已打开的授权标签页，按类型、网站和关键词筛选。
 - 支持图片、GIF、SVG、可访问的 MP4 / WebM 视频及部分非加密 HLS 播放列表。
@@ -29,20 +29,45 @@
 
 ### 批量下载与 ZIP 打包
 
-![选择多种素材并分别下载或打包 ZIP 的功能示意](docs/images/batch.png)
+![MediaVault 实际全选、分别下载及 ZIP 打包界面](docs/images/batch-real.webp)
 
 支持单项下载、批量下载以及 ZIP 打包（打包总媒体数据上限 250 MB）。
 
 ## 安装方法
 
-![下载 ZIP、打开扩展管理、开启开发者模式、加载已解压扩展四步安装图](docs/images/install.png)
+### 1. 下载并解压
 
-1. [下载安装包](./MediaVault-Universal.zip?raw=true)并解压。
-2. 在 Chrome 打开 `chrome://extensions/`，或在 Edge 打开 `edge://extensions/`。
-3. 开启开发者模式。
-4. 点击“加载已解压的扩展程序”，选择包含 `manifest.json` 的 `MediaVault` 文件夹。
-5. 根据所需范围授予网站访问权限，刷新目标网页。
-6. 将 MediaVault 固定到工具栏，点击图标打开快捷面板；通过开关启用或关闭网页下载按钮，点击“打开素材工作台”进入工作台。更新后请刷新已打开的网页一次。
+[下载安装包](./MediaVault-Universal.zip?raw=true)（或在[官网](https://mediavault-fly.pages.dev)点击“免费下载插件”）。解压 ZIP 到固定目录，打开其中的 `MediaVault` 文件夹，确认内含 `manifest.json`。不要直接选择 ZIP 文件。
+
+### 2. 打开扩展管理
+
+在 Chrome 地址栏输入 `chrome://extensions/`；Edge 使用 `edge://extensions/`。
+
+### 3. 开启开发者模式，加载插件
+
+开启右上角“开发者模式”（Developer mode），再点击“加载已解压的扩展程序”（Load unpacked）。在文件选择窗口中选择包含 `manifest.json` 的 `MediaVault` 文件夹。
+
+![Chrome 官方真实扩展管理页面，开发者模式与加载已解压扩展按钮](docs/images/chrome-load.webp)
+
+*Chrome 官方教程截图（局部裁切），不同浏览器版本及语言的按钮位置可能略有差异。*
+
+### 4. 固定扩展到工具栏
+
+点击浏览器工具栏的扩展程序图标（拼图），找到 MediaVault 并点击固定图钉。
+
+<img src="docs/images/chrome-pin.webp" width="440" alt="Chrome 官方真实固定扩展按钮截图">
+
+*此图展示 Chrome 官方示例扩展的固定操作，实际请选择 MediaVault。*
+
+### 5. 打开快捷面板
+
+点击 MediaVault 图标，开启“网页下载按钮”或打开素材工作台。按需授予网站访问权限，并刷新目标网页。
+
+<img src="docs/images/popup-real.webp" width="360" alt="MediaVault 真实快捷控制面板">
+
+*MediaVault 实际录屏截帧。*
+
+Chrome 两张安装图来源：[Chrome for Developers · Hello World extension](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；进行了局部裁切或格式转换。其余为实际插件画面。
 
 本扩展尚未发布至 Chrome Web Store 或 Edge Add-ons。其他 Chromium 浏览器兼容性未逐一验证，QQ 浏览器可能无法载入。
 
