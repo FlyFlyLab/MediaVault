@@ -4,7 +4,7 @@
 
 为设计师、内容创作者准备的浏览器扩展，帮助收集已打开网页中的可访问图片、GIF、SVG 和视频素材。
 
-**免费实验版 · Manifest V3 · 推荐 Chrome / Edge 116+**
+**全部功能免费 · Manifest V3 · 推荐 Chrome / Edge 116+**
 
 ### [⬇ 下载安装包](./MediaVault-Universal.zip?raw=true)
 
@@ -67,6 +67,14 @@
 
 ## 项目状态与源码
 
-这是实验性版本。已进行 JavaScript 语法检查、网页按钮开关模拟测试和预览回退逻辑模拟测试；真实网站、不同品牌浏览器及媒体格式尚未完整验证。欢迎通过 [Issues](https://github.com/FlyFlyLab/MediaVault/issues) 提供不含私人信息的报错和复现步骤。
+已进行 JavaScript 语法检查、网页按钮开关模拟测试和预览回退逻辑模拟测试；真实网站、不同品牌浏览器及媒体格式尚未完整验证。欢迎通过 [Issues](https://github.com/FlyFlyLab/MediaVault/issues) 提供不含私人信息的报错和复现步骤。
 
 [`MediaVault/`](./MediaVault/) 文件夹包含完整扩展代码，安装时直接加载该文件夹即可。
+
+## 自愿捐赠
+
+MediaVault 的所有功能均免费使用，无需注册、会员或付费解锁。若插件对你有帮助，欢迎自愿支持 FlyFlyLab 的持续开发与维护。**是否捐赠不影响任何功能。**
+
+| 微信收款 | 支付宝收款 |
+| :---: | :---: |
+| <img src="docs/images/wechat-donate.webp" width="210" alt="微信收款码"> | <img src="docs/images/alipay-donate.webp" width="210" alt="支付宝收款码"> |
