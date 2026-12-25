@@ -77,4 +77,4 @@ MediaVault 的所有功能均免费使用，无需注册、会员或付费解锁
 
 | 微信收款 | 支付宝收款 |
 | :---: | :---: |
-| <img src="docs/images/wechat-donate.webp" width="210" alt="微信收款码"> | <img src="docs/images/alipay-donate.webp" width="210" alt="支付宝收款码"> |
+| <img src="docs/images/wechat-donate.webp" width="128" alt="微信收款码"> | <img src="docs/images/alipay-donate.webp" width="128" alt="支付宝收款码"> |
