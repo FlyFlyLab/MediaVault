@@ -2,7 +2,7 @@
 (() => {
  if(globalThis.__pinvaultOverlay)return;globalThis.__pinvaultOverlay=true;
  document.getElementById('pinvault-floating-controls')?.remove();const host=document.createElement('div');host.id='pinvault-floating-controls';
- Object.assign(host.style,{position:'fixed',inset:'0',zIndex:'2147483000',pointerEvents:'none',display:'block'});
+ Object.assign(host.style,{position:'fixed',inset:'0',zIndex:'2147483000',pointerEvents:'none',display:'none'});
  const root=host.attachShadow({mode:'closed'});
  const css=document.createElement('style');css.textContent=`
  :host{all:initial}
@@ -21,7 +21,7 @@
  const layer=document.createElement('div');layer.className='layer';
  const toast=document.createElement('div');toast.className='toast';toast.setAttribute('role','status');
  root.append(css,layer,toast);document.documentElement.append(host);
- let toastTimer=0,scheduled=false,mouse={x:-1000,y:-1000},lastPath=location.href,records=new Map();
+ let disabled=true,toastTimer=0,scheduled=false,mouse={x:-1000,y:-1000},lastPath=location.href,records=new Map();
  const touch=matchMedia('(hover: none)').matches;
  const CDN=raw=>{try{const u=new URL(raw,location.href);return u.protocol==='https:'&&u.hostname.endsWith('.pinimg.com')?u.href:''}catch{return ''}};
  const ext=url=>{try{return new URL(url).pathname.match(/\.([a-z0-9]+)$/i)?.[1]?.toLowerCase()||''}catch{return ''}};
@@ -88,6 +88,7 @@
   return /(?:^|\s)\d{1,2}:\d{2}(?:\s|$)/.test(label)
  }
  function build(){
+  if(disabled)return;
   if(!host.isConnected)document.documentElement.append(host);
   if(lastPath!==location.href){lastPath=location.href;for(const r of records.values())r.button.remove();records.clear()}
   const candidates=[],used=new Set(),vs=[...document.querySelectorAll('video')],imgList=[...document.querySelectorAll('img')];
@@ -115,7 +116,7 @@
    if(!record){const button=document.createElement('button');button.type='button';const icon=document.createElement('span');icon.className='symbol';icon.textContent='↓';const label=document.createElement('span');button.append(icon,label);
     record={button,label,candidate:c,busy:false};records.set(c.el,record);layer.append(button);
     button.addEventListener('pointerdown',e=>{e.stopPropagation()});
-    button.addEventListener('click',async e=>{e.preventDefault();e.stopPropagation();if(record.busy)return;const info=record.candidate;record.busy=true;button.disabled=true;label.textContent='正在获取…';
+    button.addEventListener('click',async e=>{e.preventDefault();e.stopPropagation();if(disabled||record.busy)return;const info=record.candidate;record.busy=true;button.disabled=true;label.textContent='正在获取…';
      try{
       let urls=info.kind==='video'?videoSources(info.el).concat(info.direct):info.direct;
       let preferStream=false,audioURL=null;
@@ -140,9 +141,14 @@
   }
   for(const [el,r] of records)if(!keep.has(el)){r.button.remove();records.delete(el)}
  }
- function schedule(){if(scheduled)return;scheduled=true;setTimeout(()=>{scheduled=false;requestAnimationFrame(build)},70)}
+ function schedule(){if(disabled||scheduled)return;scheduled=true;setTimeout(()=>{scheduled=false;requestAnimationFrame(build)},70)}
  addEventListener('pointermove',e=>{mouse={x:e.clientX,y:e.clientY};for(const {button,candidate,busy} of records.values()){const r=candidate.rect;button.classList.add('visible')}},{passive:true,capture:true});
  addEventListener('scroll',schedule,{capture:true,passive:true});addEventListener('resize',schedule,{passive:true});addEventListener('popstate',schedule);
  new MutationObserver(list=>{if(list.some(m=>m.target!==host))schedule()}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['src','srcset','poster','href']});
- setInterval(schedule,1200);schedule();
+ setInterval(schedule,1200);
+ globalThis.MVOverlayState.subscribe(enabled=>{
+  disabled=!enabled;host.style.setProperty('display',enabled?'block':'none','important');
+  if(disabled){for(const r of records.values())r.button.remove();records.clear();toast.classList.remove('on');clearTimeout(toastTimer)}
+  else schedule()
+ });
 })();

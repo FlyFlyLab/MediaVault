@@ -1,28 +1,30 @@
 {
   "manifest_version": 3,
   "name": "MediaVault · 全站素材下载助手",
-  "version": "2.4.0",
-  "description": "全站自动显示媒体下载按钮，支持图片、GIF、SVG、视频及跨标签页批量下载。",
+  "version": "2.5.0",
+  "description": "全站网页素材下载助手，一键开关下载按钮，支持图片、GIF、SVG、视频及批量下载。",
   "minimum_chrome_version": "116",
   "permissions": [
     "activeTab",
     "scripting",
     "downloads",
     "webRequest",
-    "offscreen"
+    "offscreen",
+    "storage"
   ],
   "host_permissions": [
     "http://*/*",
     "https://*/*"
   ],
   "action": {
-    "default_title": "MediaVault · 素材工作台",
+    "default_title": "MediaVault · 快捷控制",
     "default_icon": {
       "16": "icons/16.png",
       "32": "icons/32.png",
       "48": "icons/48.png",
       "128": "icons/128.png"
-    }
+    },
+    "default_popup": "popup.html"
   },
   "icons": {
     "16": "icons/16.png",
@@ -121,6 +123,7 @@
         "https://*.pinterest.co.za/*"
       ],
       "js": [
+        "mv-state.js",
         "detail.js",
         "overlay.js"
       ],
@@ -170,6 +173,7 @@
         "https://*.pinterest.co.za/*"
       ],
       "js": [
+        "mv-state.js",
         "universal-page.js"
       ],
       "run_at": "document_start",

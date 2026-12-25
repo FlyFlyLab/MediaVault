@@ -20,25 +20,33 @@ function mvName(item,url=item.url,extension=''){
  if(extension)n=n.replace(/\.[^.]+$/,'')+'.'+extension;else if(!/\.[a-z0-9]{2,5}$/i.test(n))n+='.'+ex;
  return 'MediaVault/'+n;
 }
+const MV_SWITCH='mvEnabled';
+async function mvIsEnabled(){const s=await chrome.storage.local.get(MV_SWITCH);return s[MV_SWITCH]!==false}
+async function mvBadge(enabled){await chrome.action.setBadgeBackgroundColor({color:'#54647c'});await chrome.action.setBadgeText({text:enabled?'':'OFF'});await chrome.action.setTitle({title:enabled?'MediaVault · 下载按钮已开启':'MediaVault · 下载按钮已关闭'})}
+async function mvSetEnabled(enabled){if(typeof enabled!=='boolean')throw Error('无效的开关状态');await chrome.storage.local.set({[MV_SWITCH]:enabled});await mvBadge(enabled);if(enabled)mvEnable().catch(()=>{});return {enabled}}
+async function mvStart(){const enabled=await mvIsEnabled();await mvBadge(enabled);if(enabled)await mvEnable()}
+chrome.storage.onChanged.addListener((changes,area)=>{if(area==='local'&&changes[MV_SWITCH]){const enabled=changes[MV_SWITCH].newValue!==false;mvBadge(enabled).catch(()=>{});if(enabled)mvEnable().catch(()=>{})}});
 let mvEnabling=null;
 function mvEnable(){if(!mvEnabling)mvEnabling=mvEnableImpl().finally(()=>mvEnabling=null);return mvEnabling}
 async function injectTab(t){
  if(!t.id||!mvURL(t.url))return false;
  const pin=/(^|\.)pinterest\.(?:[a-z]{2,3}|co\.[a-z]{2}|com\.[a-z]{2})$/i.test(new URL(t.url).hostname);
- const files=pin?['monitor.js','detail.js','overlay.js']:['universal-page.js'];
+ if(!await mvIsEnabled())return false;
+ const files=pin?['mv-state.js','monitor.js','detail.js','overlay.js']:['mv-state.js','universal-page.js'];
  try{await chrome.scripting.executeScript({target:{tabId:t.id,allFrames:!pin},files});return true}
  catch{try{await chrome.scripting.executeScript({target:{tabId:t.id},files});return true}catch{return false}}
 }
 async function mvEnableImpl(){
+ if(!await mvIsEnabled())return {count:0,total:0};
  // Static, manifest-declared scripts now cover newly opened pages. Clean up the former optional dynamic registration.
  try{await chrome.scripting.unregisterContentScripts({ids:[MV_REGISTER]})}catch{}
  const tabs=await chrome.tabs.query({}),allowed=tabs.filter(t=>mvURL(t.url));
  let count=0;for(let i=0;i<allowed.length;i+=6){const results=await Promise.all(allowed.slice(i,i+6).map(injectTab));count+=results.filter(Boolean).length}
  return {count,total:allowed.length};
 }
-chrome.runtime.onStartup.addListener(()=>mvEnable().catch(()=>{}));
-chrome.runtime.onInstalled.addListener(()=>mvEnable().catch(()=>{}));
-chrome.permissions.onAdded.addListener(()=>mvEnable().catch(()=>{}));
+chrome.runtime.onStartup.addListener(()=>mvStart().catch(()=>{}));
+chrome.runtime.onInstalled.addListener(()=>mvStart().catch(()=>{}));
+chrome.permissions.onAdded.addListener(()=>mvStart().catch(()=>{}));
 // Repair an already-open tab when it becomes active; no need to click the workbench.
 chrome.tabs.onActivated.addListener(async ({tabId})=>{try{await injectTab(await chrome.tabs.get(tabId))}catch{}});
 chrome.tabs.onUpdated.addListener((id,change,tab)=>{if(change.status==='complete')injectTab(tab).catch(()=>{})});
@@ -62,7 +70,8 @@ chrome.runtime.onMessage.addListener((m,s,reply)=>{
  if(!m?.type?.startsWith('mv-')||s.id!==chrome.runtime.id)return;
  const extensionPage=s.url?.startsWith(chrome.runtime.getURL(''));
  let task;
- if(m.type==='mv-enable'&&extensionPage)task=mvEnable();
+ if(m.type==='mv-enable'&&extensionPage)task=mvSetEnabled(true).then(()=>mvEnable());
+ else if(m.type==='mv-set-enabled'&&extensionPage)task=mvSetEnabled(m.enabled);
 
  else if(m.type==='mv-download'&&(extensionPage||s.tab&&mvURL(s.url)))task=mvDownload(m.item||{});
  else return;

@@ -2,7 +2,7 @@
  if(globalThis.__mvInstalled)return;globalThis.__mvInstalled=true;
  if(!/^https?:$/.test(location.protocol)||/(^|\.)pinterest\.(?:[a-z]{2,3}|co\.[a-z]{2}|com\.[a-z]{2})$/i.test(location.hostname))return;
  const resources=globalThis.__mvResources ||= new Map();
- let disabled=false,host,layer,toast,observer,raf=0,mouseX=-999,mouseY=-999;
+ let disabled=true,host,layer,toast,observer,raf=0,mouseX=-999,mouseY=-999;
  const records=new Map();
  const url=raw=>{try{if(!raw)return '';const a=new URL(raw,location.href);return ['http:','https:'].includes(a.protocol)&&!a.username&&!a.password?a.href:''}catch{return ''}};
  const type=u=>{try{const p=new URL(u).pathname.toLowerCase();if(/\.gif$/.test(p))return 'gif';if(/\.svg$/.test(p))return 'svg';if(/\.(mp4|webm|mov|m4v|ogv|m3u8)$/.test(p)&&!/(?:\/segments?\/|\/chunks?\/|\/fragments?\/|_\d{1,5}\.mp4$)/.test(p))return 'video';if(/\.(jpe?g|png|webp|avif|bmp|apng|tiff?)$/.test(p))return 'image';return ''}catch{return ''}};
@@ -12,7 +12,7 @@
  chrome.runtime.onMessage.addListener((m,s)=>{
   if(s.id!==chrome.runtime.id)return;
   if(m.type==='mv-resource')remember(m.item?.url,m.item?.type,m.item?.mime);
-  if(m.type==='mv-disable'){disabled=true;observer?.disconnect();host?.remove();resources.clear();globalThis.__mvInstalled=false}
+  
  });
  const lazyAttrs=['data-src','data-original','data-original-src','data-lazy-src','data-lazyload-src','data-image','data-image-src','data-img','data-ks-lazyload','data-lazy','data-src-original'];
  function candidates(img){
@@ -69,7 +69,7 @@
   for(const e of list.slice(0,100)){
    keep.add(e.el);let r=records.get(e.el);
    if(!r){const b=document.createElement('button');b.type='button';r={...e,button:b};records.set(e.el,r);layer.append(b);
-    b.addEventListener('pointerdown',ev=>ev.stopPropagation());b.addEventListener('click',async ev=>{ev.preventDefault();ev.stopPropagation();if(r.busy)return;
+    b.addEventListener('pointerdown',ev=>ev.stopPropagation());b.addEventListener('click',async ev=>{ev.preventDefault();ev.stopPropagation();if(disabled||r.busy)return;
      const item=r.kind==='video'?videoItem(r.el):{url:r.background?backgroundURL(r.el)||r.asset:candidates(r.el)[0]||r.asset,type:r.kind};
      if(!item?.url){notify('该播放器暂未公开完整媒体地址，试试素材工作台。');return}
      r.busy=true;r.button.disabled=true;r.button.textContent='准备下载…';
@@ -81,5 +81,14 @@
   }
   for(const [el,r] of records)if(!keep.has(el)){r.button.remove();records.delete(el)}
  }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+ function applyEnabled(enabled){
+  disabled=!enabled;
+  if(disabled){if(host)host.style.setProperty('display','none','important');for(const r of records.values())r.button.remove();records.clear();resources.clear();if(toast)toast.classList.remove('on');return}
+  if(host)host.style.setProperty('display','block','important');
+  try{for(const e of performance.getEntriesByType('resource')){const u=url(e.name);remember(u,type(u))}}catch{}
+  if(document.readyState!=='loading')init();
+  schedule();
+ }
+ globalThis.MVOverlayState.subscribe(applyEnabled);
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{if(!disabled)init()},{once:true});
 })();

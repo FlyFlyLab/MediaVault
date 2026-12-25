@@ -58,7 +58,7 @@ async function scan(){
    if(!url(tab.url))return;
    try{
     // First install hover controls in the explicitly authorized tab, then scan its accessible frames.
-    try{await chrome.scripting.executeScript({target:{tabId:tab.id,allFrames:true},files:['universal-page.js']})}catch{await chrome.scripting.executeScript({target:{tabId:tab.id},files:['universal-page.js']})}
+    try{await chrome.scripting.executeScript({target:{tabId:tab.id,allFrames:true},files:['mv-state.js','universal-page.js']})}catch{await chrome.scripting.executeScript({target:{tabId:tab.id},files:['mv-state.js','universal-page.js']})}
     let results;try{results=await chrome.scripting.executeScript({target:{tabId:tab.id,allFrames:true},files:['universal-scan.js']})}catch{results=await chrome.scripting.executeScript({target:{tabId:tab.id},files:['universal-scan.js']})}
     nextSites.set(tab.id,tab.title||host(tab.url));
     for(const {result,frameId} of results)for(const x of result?.items||[]){
@@ -98,7 +98,7 @@ async function download(list,zip){
   status('已提交 '+done+' 项'+(errors.length?' · 跳过 '+errors.length+' 项：'+errors.slice(0,2).join('；'):'')+'。请在浏览器下载记录确认。')
  }catch(e){status('下载失败：'+e.message)}finally{busy=false;$('scan').disabled=false;selection()}
 }
-$('grant').onclick=async()=>{try{status('正在布置全部已打开网页的下载按钮…');const r=await chrome.runtime.sendMessage({type:'mv-enable'});if(!r?.ok)throw Error(r?.error||'启用失败');await syncPermission();status('已向 '+(r.value?.count||0)+' 个获授权网页布置按钮。')}catch(e){status('启动失败：'+e.message)}};
+$('grant').onclick=async()=>{try{status('正在布置全部已打开网页的下载按钮…');const r=await chrome.runtime.sendMessage({type:'mv-enable'});if(!r?.ok)throw Error(r?.error||'启用失败');await syncPermission();status('已开启网页下载按钮，并尝试向 '+(r.value?.count||0)+' 个获授权网页布置。')}catch(e){status('启动失败：'+e.message)}};
 $('scan').onclick=scan;$('source').onclick=async()=>{try{const t=await chrome.tabs.get(source);await chrome.tabs.update(source,{active:true});await chrome.windows.update(t.windowId,{focused:true})}catch{status('原网页已关闭')}};
 $('pinMode').onclick=()=>chrome.tabs.create({url:chrome.runtime.getURL('manager.html')+'?source='+source});
 for(const b of document.querySelectorAll('[data-scope]'))b.onclick=()=>setScope(b.dataset.scope);

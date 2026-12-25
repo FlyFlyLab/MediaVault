@@ -1,6 +1,3 @@
-chrome.action.onClicked.addListener(tab => {
-  chrome.tabs.create({url:chrome.runtime.getURL('universal.html')+'?source='+encodeURIComponent(tab.id ?? '')});
-});
 // Observe only completed successful Pinterest CDN media requests; no headers, cookies, or response bodies.
 chrome.webRequest.onCompleted.addListener(details=>{
  try{
