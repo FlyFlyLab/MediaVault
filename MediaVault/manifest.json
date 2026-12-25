@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "MediaVault · 全站素材下载助手",
-  "version": "2.5.0",
+  "version": "2.5.1",
   "description": "全站网页素材下载助手，一键开关下载按钮，支持图片、GIF、SVG、视频及批量下载。",
   "minimum_chrome_version": "116",
   "permissions": [

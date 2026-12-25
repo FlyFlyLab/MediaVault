@@ -1,12 +1,12 @@
-![MediaVault · 全站素材下载助手](docs/images/cover.png)
+![MediaVault](MediaVault/icons/128.png)
 
 # MediaVault · 全站素材下载助手
 
 为设计师、内容创作者准备的浏览器扩展，帮助收集已打开网页中的可访问图片、GIF、SVG 和视频素材。
 
-**v2.5.0（实验版） · Manifest V3 · 推荐 Chrome / Edge 116+**
+**免费实验版 · Manifest V3 · 推荐 Chrome / Edge 116+**
 
-### [⬇ 下载 v2.5.0 安装包](./MediaVault-Universal-v2.5.0.zip?raw=true)
+### [⬇ 下载安装包](./MediaVault-Universal.zip?raw=true)
 
 ## 功能一览
 
@@ -37,7 +37,7 @@
 
 ![下载 ZIP、打开扩展管理、开启开发者模式、加载已解压扩展四步安装图](docs/images/install.png)
 
-1. [下载安装包](./MediaVault-Universal-v2.5.0.zip?raw=true)并解压。
+1. [下载安装包](./MediaVault-Universal.zip?raw=true)并解压。
 2. 在 Chrome 打开 `chrome://extensions/`，或在 Edge 打开 `edge://extensions/`。
 3. 开启开发者模式。
 4. 点击“加载已解压的扩展程序”，选择包含 `manifest.json` 的 `MediaVault` 文件夹。
@@ -46,13 +46,13 @@
 
 本扩展尚未发布至 Chrome Web Store 或 Edge Add-ons。其他 Chromium 浏览器兼容性未逐一验证，QQ 浏览器可能无法载入。
 
-## v2.5.0 更新
+## 快捷控制
 
 - 新增工具栏快捷面板，固定插件后点击即可一键开启或关闭所有授权网页的悬浮下载按钮。
 - 开关状态本地保存，关闭后新网页保持关闭，手动工作台依然可使用。
 - 关闭状态显示 OFF 角标。
 
-## v2.4.0 更新
+## 预览优化
 
 - 优先尝试读取已加载的原网页缩略图与视频画面。
 - 普通视频缺少封面时尝试加载首帧，不自动播放。
